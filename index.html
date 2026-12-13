@@ -1526,6 +1526,11 @@ body[data-tier="hotdeal"] footer .fnote-aff{display:none}
 /* ── 상단 업데이트 문구 숨김·푸터 표기 — 2026-12-11 ── */
 .countbar{display:none!important}
 footer .fupd{margin:0 0 7px;font-size:11.3px;line-height:1.5;color:var(--muted2);letter-spacing:-.01em}
+
+/* 읍·면 필터 가로 1줄 스크롤 — 2026-12-13 (다른 지역 사이트와 통일) */
+.townrow{margin:8px 0 4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.townrow::-webkit-scrollbar{display:none}
+.townrow button{flex:0 0 auto}
 </style>
 </head>
 <body>
@@ -1575,6 +1580,19 @@ footer .fupd{margin:0 0 7px;font-size:11.3px;line-height:1.5;color:var(--muted2)
       </div>
     </div>
     <div class="tabs" id="tabs" role="tablist" aria-label="큰 분류"></div>
+    <div class="townrow" id="townrow" role="group" aria-label="읍·면 선택">
+      <button type="button" data-town="홍성읍" aria-pressed="false">홍성읍</button>
+      <button type="button" data-town="홍북읍" aria-pressed="false">홍북읍</button>
+      <button type="button" data-town="광천읍" aria-pressed="false">광천읍</button>
+      <button type="button" data-town="서부면" aria-pressed="false">서부면</button>
+      <button type="button" data-town="갈산면" aria-pressed="false">갈산면</button>
+      <button type="button" data-town="구항면" aria-pressed="false">구항면</button>
+      <button type="button" data-town="홍동면" aria-pressed="false">홍동면</button>
+      <button type="button" data-town="금마면" aria-pressed="false">금마면</button>
+      <button type="button" data-town="은하면" aria-pressed="false">은하면</button>
+      <button type="button" data-town="장곡면" aria-pressed="false">장곡면</button>
+      <button type="button" data-town="결성면" aria-pressed="false">결성면</button>
+    </div>
     
   </div>
 </div>
