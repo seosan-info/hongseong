@@ -258,9 +258,45 @@ def attach_page_consts(src: str, data: dict) -> dict:
     return data
 
 
+def load_site_data_file(repo: Path) -> dict | None:
+    """index.html 이 `const DATA = window.SITE_DATA` 로 바뀐 사이트(대용량 경량화)는
+    data/site.js 의 window.SITE_DATA = {...} 를 읽어 DATA 로 쓴다."""
+    f = repo / "data" / "site.js"
+    if not f.is_file():
+        return None
+    js = f.read_text(encoding="utf-8")
+    i = js.index("{", js.index("SITE_DATA"))
+    depth = 0
+    instr = False
+    esc_ = False
+    for j in range(i, len(js)):
+        c = js[j]
+        if instr:
+            if esc_:
+                esc_ = False
+            elif c == "\\":
+                esc_ = True
+            elif c == '"':
+                instr = False
+            continue
+        if c == '"':
+            instr = True
+        elif c == "{":
+            depth += 1
+        elif c == "}":
+            depth -= 1
+            if depth == 0:
+                return json.loads(js[i : j + 1])
+    return None
+
+
 def load_data(repo: Path) -> dict:
     src = (repo / "index.html").read_text(encoding="utf-8")
-    data = _extract_object(src)
+    data = None
+    if "const DATA = window.SITE_DATA" in src:
+        data = load_site_data_file(repo)
+    if data is None:
+        data = _extract_object(src)
     # 병의원 데이터가 별도 파일로 분리된 사이트(iksan, jeongeup 등) 병합
     for m in re.finditer(r'<script src="([^"]*data-[^"]+\.js)"', src):
         f = repo / m.group(1)
@@ -1161,16 +1197,24 @@ def build_trip_page(site: Site, tabs: list):
             if k.get("desc"):
                 out.append(f'<p class="desc">{esc(k["desc"])}</p>')
             links = []
+            src_note = ""
             if k.get("naver"):
                 links.append(f'<a href="{esc(k["naver"])}" target="_blank" rel="nofollow noopener">네이버지도</a>')
             if k.get("kakao"):
                 links.append(f'<a href="{esc(k["kakao"])}" target="_blank" rel="nofollow noopener">카카오맵</a>')
             if k.get("src"):
                 s0 = k["src"][0] if isinstance(k["src"], list) and k["src"] else None
-                if s0:
-                    links.append(f'<a href="{esc(s0)}" target="_blank" rel="nofollow noopener">공식 안내</a>')
+                if isinstance(s0, str) and s0.strip():
+                    u = s0.strip()
+                    # 출처가 URL 이 아니면(자료 출처 이름만 있는 경우) 링크 대신 글자로 남긴다 — 404 방지
+                    if re.match(r"^https?://", u, re.I):
+                        links.append(f'<a href="{esc(u)}" target="_blank" rel="nofollow noopener">공식 안내</a>')
+                    else:
+                        src_note = u
             if links:
                 out.append('<p class="links">' + "".join(links) + "</p>")
+            if src_note:
+                out.append(f'<p class="meta">출처: {esc(src_note)}</p>')
             out.append("</li>")
             body.append("\n".join(out))
         body.append("</ul>")
