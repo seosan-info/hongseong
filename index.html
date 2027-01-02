@@ -1938,8 +1938,8 @@ const DEAL_AREA = '홍성';   /* 여러 지점 브랜드의 지도 전체 검색
 const ALL = PLACES.concat(KIDS, PARKS);
 /* 이번 달 — 월 칩·그룹은 이번 달 이후만 세운다(지난 45개월 칩이 늘어서지 않게) */
 const CUR_YM = (() => {
-  const d = new Date();
-  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+  const n = new Date(Date.now() + 9 * 3600e3);
+  return n.getUTCFullYear() + '-' + String(n.getUTCMonth() + 1).padStart(2, '0');
 })();
 const MONTHS = (() => {
   const set = new Set((DATA.meta.months || []).filter(m => /^\d{4}-\d{2}$/.test(m) && m >= CUR_YM));
@@ -2612,7 +2612,7 @@ function renderEvents(){
   const q = norm(state.q);
   const parts = [];
   let shownN = 0;
-  parts.push(`<p class="note">홍성군청에서 차로 2시간 이내 근교 포함 ${EVENTS.length}건 · 2026년 12월~2027년 2월 일정</p>`);
+  parts.push(`<p class="note">홍성군청에서 차로 2시간 이내 근교 포함 ${EVENTS.length}건 · ${MONTHS.length > 1 ? ymFull(MONTHS[0]) + '~' + (MONTHS[0].slice(0,4) === MONTHS[MONTHS.length-1].slice(0,4) ? ymFull(MONTHS[MONTHS.length-1]).split('년 ')[1] : ymFull(MONTHS[MONTHS.length-1])) : ymFull(MONTHS[0])} 일정</p>`);
   const order = state.evm === 'all' ? MONTHS : [state.evm];
 
   order.forEach(mo => {
