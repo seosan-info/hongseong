@@ -1726,7 +1726,7 @@ footer .fupd{margin:0 0 7px;font-size:11.3px;line-height:1.5;color:var(--muted2)
     <p class="fupd">최종 업데이트 2026. 12. 15.</p>
     <span class="fl"><span class="fdot"></span>홍성군 생활정보 · 최종 업데이트 2026. 12. 15. · 카카오맵·공공데이터 교차확인</span>
     <span class="fright"><a class="frep-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSefxkluYM6Zz8fv6xk2s-F1BMDFyric_NjiFbKfHNaK-ny4jw/viewform?usp=pp_url&entry.1841348271=%ED%99%8D%EC%84%B1%EA%B5%B0" target="_blank" rel="noopener" aria-label="정보 수정 제보 (새 탭, 구글 폼)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.4h16"/><path d="M14.2 4.4a2.4 2.4 0 0 1 3.4 3.4L8.4 17H5v-3.4Z"/></svg>정보 수정 제보</a><span class="ftxt">지도 링크는 카카오맵·네이버지도로 연결됩니다 · <a href="#top" id="totop">맨 위로</a></span></span>
-    <p class="fguide"><a href="./guide/">전체 목록 보기 →</a></p>
+    <p class="fguide"><a href="./guide/">전체 목록 보기 →</a> · <a href="./guide/sports/">운동·체육 정보 보기 →</a></p>
     <p class="fguide flegal"><a href="https://today-local.com/about/">사이트 소개</a> · <a href="https://today-local.com/privacy/">개인정보처리방침</a> · <a href="https://today-local.com/terms/">이용약관</a></p>
     <p class="fnote fnote-aff">상단 할인정보 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.</p>
     <p class="fnote" style="margin-top:4px">데이터 출처: 건강보험심사평가원 · 국토교통부(TAGO)</p>
@@ -1968,6 +1968,7 @@ const DEAL_CAT = {
 };
 
 const ICONS = {
+  waste:'<path d="M4.6 7h14.8"/><path d="M9.6 7V4.6h4.8V7"/><path d="M6.4 7l1 12.4a1.6 1.6 0 0 0 1.6 1.5h6a1.6 1.6 0 0 0 1.6-1.5L17.6 7"/><path d="M10 11v5.6"/><path d="M14 11v5.6"/>',
   all:'<rect x="3.2" y="3.2" width="7.2" height="7.2" rx="2.2"/><rect x="13.6" y="3.2" width="7.2" height="7.2" rx="2.2"/><rect x="3.2" y="13.6" width="7.2" height="7.2" rx="2.2"/><rect x="13.6" y="13.6" width="7.2" height="7.2" rx="2.2"/>',
   korean:'<path d="M4 11.2h16a8 8 0 0 1-8 7.6 8 8 0 0 1-8-7.6Z"/><path d="M2.8 11.2h18.4"/><path d="M9.2 7.6c0-1.1.9-1.6.9-2.6"/><path d="M13.4 7.6c0-1.1.9-1.6.9-2.6"/>',
   western:'<path d="M7.2 3.4v6.2a2.4 2.4 0 0 0 4.8 0V3.4"/><path d="M9.6 9.6v11"/><path d="M17.4 3.2c-1.5 1.4-2.2 3.4-2.2 5.4 0 1.4.9 2.4 2.2 2.4v9.6"/>',
@@ -2014,9 +2015,7 @@ const TIERS = [
           ['일반의원','일반의원'],['치과','치과'],['한의원·한방','한의원·한방'],['안과·기타 전문과','안과·기타'],['종합병원·응급','종합병원·응급'],['병원·요양병원','병원·요양병원'],['보건기관','보건기관'],['약국','약국']] },
   { id:'mart',    label:'마트·편의',    sm:'마트·편의',   icon:'mart', cat:'mart',
     subs:[['대형마트·슈퍼','대형마트·슈퍼'],['동네마트·식자재','동네마트·식자재'],['전통시장','전통시장'],['편의점','편의점'],['생활·편의','생활·편의']] },
-  { id:'fitness', label:'운동·체육',    sm:'운동·체육',   icon:'fitness', cat:'fit',
-    subs:[['공공체육·수영','공공체육·수영'],['헬스·PT','헬스·PT'],['요가·필라테스','요가·필라테스'],
-          ['골프','골프'],['태권도·무예','태권도·무예']] },
+  { id:'waste',   label:'쓰레기·폐기물', sm:'쓰레기·폐기', icon:'waste', cat:'waste', subs:[] },
   { id:'park',    label:'놀이터·키즈',  sm:'놀이터·키즈', icon:'park', cat:'park',
     subs:[['근린공원·놀이터','근린공원·놀이터'],['키즈카페','키즈카페']] },
   { id:'kids',    label:'나들이',       sm:'나들이', icon:'kids', cat:'kids',
@@ -2076,7 +2075,8 @@ const BLOCKS = {
   kids:['1h','2h','3h'],
   events:[],
   deal:[],
-  bus:[]
+  bus:[],
+  waste:[]
 };
 
 const isKid = o => o.cat === 'kids';
@@ -2286,6 +2286,7 @@ function inSub(o, tier, sub){
 }
 function tierCount(tier){
   if (tier === 'bus') return null;
+  if (tier === 'waste') return null;
   if (tier === 'fav') return favTotal();
   if (tier === 'hotdeal') return null;   /* 실시간 데이터 — 개수는 탭 안에서 센다 */
   if (tier === 'events') return EVENTS.length;
@@ -2330,13 +2331,27 @@ function evEndKey(e){
   return Math.max.apply(null, dates);
 }
 
+/* G안: 핵심 5개 대형 카드 + 더보기 토글 */
+var gMoreOpen = false;
+var G_CORE = ['clinic','mart','park','kids','deal'];
+function gTabBtn(t){
+  const on = state.tier === t.id;
+  return `<button class="tab${t.hot ? ' tab-hot' : ''}" type="button" role="tab" data-tier="${t.id}" aria-selected="${on}" tabindex="${on ? 0 : -1}">`
+    + `${svg(t.icon,'ic')}<span class="lg">${t.label}</span><span class="sm">${t.sm}</span>`
+    + (tierCount(t.id) === null ? '' : `<span class="num">${tierCount(t.id)}</span>`) + `</button>`;
+}
+function gToggleBtn(){
+  const sel = TIER_MAP[state.tier];
+  const hiddenOn = !!(sel && G_CORE.indexOf(sel.id) < 0);
+  const on = hiddenOn && !gMoreOpen;
+  const txt = gMoreOpen ? '접기' : (on ? (sel.sm || sel.label) : '더보기');
+  return `<button class="tab wmore-toggle${on ? ' on-hidden' : ''}" type="button" aria-expanded="${gMoreOpen}" aria-controls="wmore" aria-label="숨은 탭 ${gMoreOpen ? '접기' : '더보기'}"><span class="wm-tx">${txt}</span><span class="wm-ar" aria-hidden="true">${gMoreOpen ? '▴' : '▾'}</span></button>`;
+}
 function renderTabs(){
-  el.tabs.innerHTML = TIERS.map(t => {
-    const on = state.tier === t.id;
-    return `<button class="tab${t.hot ? ' tab-hot' : ''}" type="button" role="tab" data-tier="${t.id}" aria-selected="${on}" tabindex="${on ? 0 : -1}">`
-      + `${svg(t.icon,'ic')}<span class="lg">${t.label}</span><span class="sm">${t.sm}</span>`
-      + (tierCount(t.id) === null ? '' : `<span class="num">${tierCount(t.id)}</span>`) + `</button>`;
-  }).join('');
+  const core = TIERS.filter(t => G_CORE.indexOf(t.id) >= 0);
+  const rest = TIERS.filter(t => G_CORE.indexOf(t.id) < 0);
+  el.tabs.innerHTML = core.map(gTabBtn).join('') + gToggleBtn()
+    + `<div class="wmore${gMoreOpen ? ' open' : ''}" id="wmore"${gMoreOpen ? '' : ' inert'}>${rest.map(gTabBtn).join('')}</div>`;
   syncFavStar();
 }
 
@@ -2363,7 +2378,7 @@ function chipRow(label, items, act, mod){
 
 function renderSubs(){
   const t = TIER_MAP[state.tier];
-  if (state.tier === 'fav' || state.tier === 'hotdeal'){ el.subs.classList.remove('on'); el.subs.innerHTML = ''; return; }
+  if (state.tier === 'fav' || state.tier === 'hotdeal' || state.tier === 'waste'){ el.subs.classList.remove('on'); el.subs.innerHTML = ''; return; }
   if (state.tier === 'deal'){
     el.subs.classList.add('on');
     const chips = (t.subs || []).filter(([id]) => id === 'all' || id === 'live' || dealSubCount(id) > 0);
@@ -3051,6 +3066,43 @@ if (geobtn) geobtn.addEventListener('click', () => {
 });
 
 
+
+/* ── 🗑️ 쓰레기·폐기물 탭 — 지자체 공식 페이지 확인분만 수록 (2027-01-02) ── */
+const WASTE_INFO = {"city": "홍성군", "title": "홍성군 쓰레기 배출 한눈에", "intro": "홍성군청 환경과 안내와 행정안전부 생활쓰레기 배출정보(2026-11-30 기준) 기준 · 읍·면·마을(권역)마다 수거업체·배출장소가 다릅니다.", "cards": [{"tag": "생활폐기물", "title": "규격봉투(흰색·노란색)", "when": "월~토요일 · 저녁 8시 ~ 다음 날 새벽 4시", "bullets": ["가연성(종이·나무·고무·합성수지): 흰색 규격봉투 / 불연성(사기그릇·유리·화분·뼈·금속): 노란색 규격봉투", "홍성군 공식 안내: 일몰 후 저녁에 배출, <b>토요일 배출 금지</b>(일요일 수거 없음)", "미수거일: 일요일·공휴일(공공데이터 기준) · 마을별 지정 배출장소에 배출"]}, {"tag": "음식물류", "title": "음식물 규격봉투(녹색)·수거용기", "when": "월~토요일 · 저녁 8시 ~ 다음 날 새벽 4시", "bullets": ["물기를 제거한 뒤 녹색 음식물 규격봉투에 담아 상단을 묶어 배출", "껍데기·동물 뼈는 음식물쓰레기에서 제외", "음식물 규격봉투 및 음식물 수거용기에 배출"]}, {"tag": "재활용품", "title": "투명 비닐봉투 분리배출", "when": "월~토요일 · 저녁 8시 ~ 다음 날 새벽 4시", "bullets": ["투명한 비닐봉투에 담거나 끈으로 묶어 지정된 요일에 배출", "2027-01-01부터 의무관리대상 공동주택(28개 단지)은 종이팩(우유팩·두유팩·멸균팩)을 일반 폐지와 분리해 전용 수거함·전용 봉투에 배출해야 합니다."]}, {"tag": "폐가전", "title": "무상 수거", "when": "가전제품류", "bullets": ["가전제품류는 무상수거(1599-0903) · 원형 훼손 제품은 제외"]}], "bulk": {"tag": "대형폐기물", "title": "신고·배출 방법", "when": "읍·면 행정복지센터 스티커 또는 ‘빼기’ 앱·홈페이지", "steps": ["가구류·생활용품류는 읍·면 행정복지센터에서 배출 신고 후 스티커를 구매해 부착하고 수거대행업체에 의뢰합니다.", "또는 ‘빼기’ 앱(구글플레이·앱스토어)·빼기 홈페이지에서 회원가입 후 품목 선택·사진 등록 → 배출 날짜·시간 선택 → 수수료 결제입니다.", "결제 후 받은 빼기 예약번호를 부착하거나 기재해 배출합니다.", "수거대행업체: 홍주환경 041-634-3999 (홍성읍 남장·학계·신성 제외, 내포신도시, 홍북읍, 금마면, 구항면 대정·지정·청광·신곡·마온 제외) / 우리환경 041-634-7554 (홍성읍 학계·신성·남장, 광천읍, 홍동·장곡·은하·결성·서부·갈산면, 구항면 대정·지정·청광·신곡·마온)"], "note": "품목별 수수료는 홍성군 공식 안내의 품목별 수수료 또는 ‘빼기’ 신청 화면에서 확인하세요.", "links": [{"label": "홍성군 대형폐기물 배출 안내", "url": "https://www.hongseong.go.kr/kor/sub05_060901.do"}, {"label": "홍성군 모바일·인터넷 배출 신고", "url": "https://www.hongseong.go.kr/kor/sub05_060902.do"}, {"label": "빼기 (앱·홈페이지)", "url": "https://bbegi.com/"}, {"label": "홍성군 환경정보안내", "url": "https://www.hongseong.go.kr/kor/sub05_090201.do"}, {"label": "폐가전 무상방문수거", "url": "https://15990903.or.kr/"}]}, "contacts": [{"name": "환경과", "note": "생활쓰레기 배출정보", "tel": "041-630-1338"}, {"name": "청소행정팀", "note": "대형폐기물 환불", "tel": "041-630-1350"}, {"name": "빼기 고객센터", "note": "앱 사용 문의", "tel": "1644-9560"}, {"name": "홍주환경", "note": "1권역 대형폐기물 수거", "tel": "041-634-3999"}, {"name": "우리환경", "note": "2권역 대형폐기물 수거", "tel": "041-634-7554"}, {"name": "홍성군 대표전화", "note": "", "tel": "041-630-1114"}], "sources": [{"label": "홍성군 대형폐기물 배출 안내", "url": "https://www.hongseong.go.kr/kor/sub05_060901.do"}, {"label": "홍성군 모바일·인터넷 배출 신고", "url": "https://www.hongseong.go.kr/kor/sub05_060902.do"}, {"label": "빼기", "url": "https://bbegi.com/"}], "unknown": "권역(마을)별 배출장소·수거일과 품목별 수수료 등은 지자체 공식 페이지에서 확인하세요."};
+function wstTel(t){ return String(t || '').replace(/[^0-9+]/g, ''); }
+function renderWaste(){
+  const w = WASTE_INFO;
+  const cards = w.cards.map(c =>
+    `<section class="wst-card">`
+    + `<h3 class="wst-sec-t"><span class="wst-tag">${c.tag}</span>${c.title}</h3>`
+    + (c.when ? `<p class="wst-when">${c.when}</p>` : '')
+    + `<ul class="wst-list">${c.bullets.map(b => `<li>${b}</li>`).join('')}</ul>`
+    + (c.note ? `<p class="wst-note">${c.note}</p>` : '')
+    + `</section>`).join('');
+  const b = w.bulk;
+  const bulk = `<section class="wst-card">`
+    + `<h3 class="wst-sec-t"><span class="wst-tag">${b.tag}</span>${b.title}</h3>`
+    + (b.when ? `<p class="wst-when">${b.when}</p>` : '')
+    + `<ol class="wst-steps">${b.steps.map(s => `<li>${s}</li>`).join('')}</ol>`
+    + (b.note ? `<p class="wst-note">${b.note}</p>` : '')
+    + `<div class="wst-links">${b.links.map(l => `<a class="wst-link ext" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label}</a>`).join('')}</div>`
+    + `</section>`;
+  const contacts = `<section class="wst-card">`
+    + `<h3 class="wst-sec-t">문의처</h3>`
+    + `<ul class="wst-contact">${w.contacts.map(c => `<li><b>${c.name}</b>${c.note ? ' · ' + c.note : ''}${c.tel ? ` <a href="tel:${wstTel(c.tel)}">${c.tel}</a>` : ''}</li>`).join('')}</ul>`
+    + `</section>`;
+  const src = `<div class="wst-src">`
+    + `<p><b>출처</b> · ${w.sources.map(s => `<a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.label}</a>`).join(' · ')} · 확인일 2027-01-02</p>`
+    + `<p>${w.unknown}</p>`
+    + `<p><a class="wst-sports" href="./guide/sports/">운동·체육 정보 보기 →</a></p>`
+    + `</div>`;
+  el.list.innerHTML = `<div class="wst">`
+    + `<div class="wst-head"><h2>${w.title}</h2><p>${w.intro}</p></div>`
+    + `<div class="wst-grid">${cards}</div>`
+    + bulk + contacts + src + `</div>`;
+  el.count.innerHTML = `<span class="where">쓰레기·폐기물</span> <b>${w.city}</b> 공식 안내`;
+}
+
 function render(){
   document.body.dataset.tier = state.tier;
   if (state.tier === 'fav') renderFav();
@@ -3058,6 +3110,7 @@ function render(){
   else if (state.tier === 'bus') renderBus();
   else if (state.tier === 'events') renderEvents();
   else if (state.tier === 'deal') renderDeals();
+  else if (state.tier === 'waste') renderWaste();
   else renderPlaces();
   markDistances();
 }
@@ -3089,6 +3142,7 @@ function scrollListTop(){
 function selectTier(id){
   try{ statTab(id); }catch(e){}
   state.tier = id; state.sub = id === 'bus' ? 'city' : 'all'; state.evm = 'all'; state.evt = 'all'; state.kt = 'all';
+  gMoreOpen = false;
   el.q.placeholder = id === 'fav' ? '즐겨찾기에서 검색'
     : id === 'deal' ? '브랜드·이벤트·매장 검색'
     : id === 'events' ? '축제·공연·지역 검색'
@@ -3097,15 +3151,31 @@ function selectTier(id){
   const gr = document.querySelector('.georow');
   /* 내 위치 버튼은 히어로에 늘 보이게 둔다 (2026-12-15) */
   if (geoState.on && (id === 'bus' || id === 'events' || id === 'fav')) geoMsg('', false);
-  if (id === 'bus' || id === 'fav'){ state.q = ''; el.q.value = ''; el.searchbox.classList.remove('has-q'); }
-  el.searchbox.style.display = (id === 'bus' || id === 'hotdeal') ? 'none' : '';
+  if (id === 'bus' || id === 'fav' || id === 'waste'){ state.q = ''; el.q.value = ''; el.searchbox.classList.remove('has-q'); }
+  el.searchbox.style.display = (id === 'bus' || id === 'hotdeal' || id === 'waste') ? 'none' : '';
   (function(){ const tr = document.getElementById('townrow'); if (tr) tr.style.display = ['clinic','mart','fitness','park'].indexOf(id) >= 0 ? '' : 'none'; })();
-  if (el.searchrow) el.searchrow.classList.toggle('solo', id === 'bus' || id === 'hotdeal');
+  if (el.searchrow) el.searchrow.classList.toggle('solo', id === 'bus' || id === 'hotdeal' || id === 'waste');
   renderAll();
+  try{ const tbs = el.tabs; if (tbs && tbs.scrollWidth > tbs.clientWidth + 2){ const act = tbs.querySelector('.tab[aria-selected="true"]'); if (act) tbs.scrollLeft = Math.max(0, act.offsetLeft - 14); } }catch(e){}
   scrollListTop();
 }
 
 el.tabs.addEventListener('click', e => {
+  const tg = e.target.closest('.wmore-toggle');
+  if (tg){
+    gMoreOpen = !gMoreOpen;
+    const wm = el.tabs.querySelector('.wmore');
+    if (wm){ wm.classList.toggle('open', gMoreOpen); if (gMoreOpen) wm.removeAttribute('inert'); else wm.setAttribute('inert',''); }
+    tg.setAttribute('aria-expanded', String(gMoreOpen));
+    const sel = TIER_MAP[state.tier];
+    const hiddenOn = !!(sel && G_CORE.indexOf(sel.id) < 0);
+    const on = hiddenOn && !gMoreOpen;
+    tg.classList.toggle('on-hidden', on);
+    const tx = tg.querySelector('.wm-tx'), ar = tg.querySelector('.wm-ar');
+    if (tx) tx.textContent = gMoreOpen ? '접기' : (on ? (sel.sm || sel.label) : '더보기');
+    if (ar) ar.textContent = gMoreOpen ? '▴' : '▾';
+    return;
+  }
   const b = e.target.closest('[data-tier]');
   if (!b) return;
   if (b.dataset.tier === state.tier){
@@ -3116,7 +3186,7 @@ el.tabs.addEventListener('click', e => {
 });
 el.tabs.addEventListener('keydown', e => {
   if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-  const list = [...el.tabs.querySelectorAll('.tab')];
+  const list = [...el.tabs.querySelectorAll('.tab')].filter(t => { const wm = t.closest('.wmore'); return !wm || wm.classList.contains('open'); });
   const i = list.findIndex(t => t.getAttribute('aria-selected') === 'true');
   const next = list[(i + (e.key === 'ArrowRight' ? 1 : list.length - 1)) % list.length];
   if (next){ e.preventDefault(); next.focus(); next.click(); }
@@ -7016,6 +7086,70 @@ function passQuery(url){
 .top3head .t3em{display:inline-flex;align-items:center;color:#8a5f0c}
 .evfire svg{width:11px;height:11px;flex:0 0 auto}
 .subrow button .lbl .cic{width:10px;height:10px;margin-right:4px;vertical-align:-1px;color:#1a8a4f}
+
+/* ── 🗑️ 쓰레기·폐기물 탭 (2027-01-02) ─────────────────────────── */
+.tab.tab-hot[aria-selected="true"]{background:#c02a0b;border-color:#c02a0b;color:#fff}
+.wst{display:flex;flex-direction:column;gap:10px;padding-bottom:8px}
+.wst-head{padding:1px 2px 0}
+.wst-head h2{margin:0 0 4px;font-size:17px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.35}
+.wst-head p{margin:0;font-size:12.4px;line-height:1.55;color:var(--muted);word-break:keep-all}
+.wst-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:720px){.wst-grid{grid-template-columns:1fr 1fr}}
+.wst-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 15px;box-shadow:var(--sh1)}
+.wst-sec-t{margin:0 0 6px;font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.4;word-break:keep-all}
+.wst-sec-t .wst-tag{display:inline;margin-right:6px;color:#155141;font-size:11.6px;font-weight:800;letter-spacing:-.01em;vertical-align:1px}
+.wst-when{margin:0 0 8px;font-size:13px;font-weight:750;color:#155141;line-height:1.45;word-break:keep-all}
+.wst-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.wst-list li{position:relative;padding-left:11px;font-size:12.6px;line-height:1.56;color:var(--ink2);word-break:keep-all;overflow-wrap:anywhere}
+.wst-list li::before{content:"";position:absolute;left:1px;top:7.5px;width:4px;height:4px;border-radius:50%;background:#8fa89b}
+.wst-list li b,.wst-steps li b,.wst-contact b{font-weight:750;color:var(--ink)}
+.wst-note{margin:9px 0 0;padding-top:8px;border-top:1px dashed var(--line);font-size:11.8px;line-height:1.52;color:var(--muted);word-break:keep-all}
+.wst-steps{margin:2px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;counter-reset:ws}
+.wst-steps li{counter-increment:ws;position:relative;padding-left:24px;font-size:12.6px;line-height:1.56;color:var(--ink2);word-break:keep-all;overflow-wrap:anywhere}
+.wst-steps li::before{content:counter(ws);position:absolute;left:0;top:1px;width:17px;height:17px;border-radius:50%;background:#e8f2ec;color:#155141;font-size:10.6px;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1}
+.wst-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.wst-link{display:inline-flex;align-items:center;gap:4px;padding:8px 11px;border-radius:10px;border:1px solid #c6ded2;background:#f4faf6;color:#155141;font-size:12.2px;font-weight:750;text-decoration:none;letter-spacing:-.01em;line-height:1.3;word-break:keep-all}
+.wst-link.ext::after{content:"↗";font-weight:700}
+.wst-link:active{transform:translateY(1px)}
+.wst-contact{display:flex;flex-direction:column;gap:5px;margin:0;padding:0;list-style:none}
+.wst-contact li{font-size:12.5px;color:var(--ink2);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.wst-contact a{color:#155141;font-weight:750;text-decoration:underline;text-underline-offset:2px}
+.wst-src{font-size:11.6px;line-height:1.55;color:var(--muted);word-break:keep-all;padding:2px 2px 0}
+.wst-src p{margin:0 0 5px}
+.wst-src b{color:var(--ink2);font-weight:750}
+.wst-src a{color:#155141;font-weight:650;text-decoration:underline;text-underline-offset:2px}
+.wst-src .wst-sports{display:inline-flex;align-items:center;gap:4px;margin-top:3px;padding:7px 11px;border-radius:10px;background:#fff;border:1px solid var(--line);color:var(--ink2);text-decoration:none;font-weight:750;font-size:12.2px}
+@media(prefers-reduced-motion:reduce){.wst-link:active{transform:none}}
+
+/* ── 🎨 G안(홍성): 핵심 5개 대형 카드 + 더보기 토글 ───────────── */
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.tabs .tab{min-height:56px;padding:10px 6px;justify-content:center;gap:6px;border-radius:14px;font-size:12.6px;font-weight:750;letter-spacing:-.03em;background:#fff;border-color:#dfe5de;box-shadow:0 1px 2px rgba(22,33,28,.05)}
+.tabs .tab .ic{width:18px;height:18px;opacity:.85}
+.tabs .tab .num{font-size:10.4px;padding:0 4px;background:transparent;color:var(--muted)}
+.tabs .tab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 6px 16px rgba(31,107,82,.22)}
+.tabs .tab[aria-selected="true"] .num{color:rgba(255,255,255,.9)}
+.tabs .tab.tab-hot{background:#fff4ea;border-color:#f4b98c;color:#a63d0d}
+.tabs .tab.tab-hot[aria-selected="true"]{background:#c02a0b;border-color:#c02a0b;color:#fff}
+.tabs .tab.wmore-toggle{background:#f7faf7;border:1px dashed #b9c9be;color:#3d4a44;font-weight:750;gap:3px}
+.tabs .tab.wmore-toggle .wm-ar{font-size:11px;line-height:1}
+.tabs .tab.wmore-toggle[aria-expanded="true"]{background:#eef5f0;border-color:#9db8a8;color:#155141}
+.tabs .tab.wmore-toggle.on-hidden{background:#e8f2ec;border:1px solid #9db8a8;color:#155141}
+.tabs .wmore{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-height:0;opacity:0;visibility:hidden;overflow:hidden;margin-top:-8px;
+  transition:max-height .3s ease,opacity .22s ease,margin .3s ease,visibility 0s linear .3s}
+.tabs .wmore.open{max-height:320px;opacity:1;visibility:visible;margin-top:0;transition:max-height .3s ease,opacity .22s ease,margin .3s ease,visibility 0s}
+.tabs .wmore .tab{min-height:44px;padding:8px 6px;border-radius:12px;font-size:12.2px;background:#f8faf7;border-color:#e3e7e1}
+.tabs .wmore .tab:last-child:nth-child(3n+1){grid-column:auto}
+.tabs .wmore .tab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.tabs .wmore .tab.tab-hot{background:#fff4ea;border-color:#f4b98c;color:#a63d0d}
+.tabs .wmore .tab.tab-hot[aria-selected="true"]{background:#c02a0b;border-color:#c02a0b;color:#fff}
+@media(max-width:560px){.tabs .tab .num{display:none}}
+@media(min-width:561px){
+  .tabs{grid-template-columns:repeat(6,1fr);gap:9px}
+  .tabs .wmore{grid-template-columns:repeat(4,1fr)}
+  .tabs .tab{min-height:56px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.tabs .wmore{transition:none}}
+
 </style>
 </body>
 </html>
